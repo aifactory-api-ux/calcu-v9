@@ -1,0 +1,122 @@
+# API_CONTRACT.md
+
+## Auth Service
+
+### POST /api/auth/login
+
+| Field         | Type     | Required |
+|---------------|----------|----------|
+| username      | string   | Yes      |
+| password      | string   | Yes      |
+
+**Request Body Schema:**  
+```json
+{
+  "username": "string",
+  "password": "string"
+}
+```
+
+**Response Schema:**  
+```json
+{
+  "accessToken": "string",
+  "refreshToken": "string",
+  "expiresIn": 3600
+}
+```
+
+| Status Code | Response Body         | Auth Required |
+|-------------|----------------------|--------------|
+| 200         | AuthResponse         | No           |
+
+---
+
+### POST /api/auth/refresh
+
+| Field         | Type     | Required |
+|---------------|----------|----------|
+| refreshToken  | string   | Yes      |
+
+**Request Body Schema:**  
+```json
+{
+  "refreshToken": "string"
+}
+```
+
+**Response Schema:**  
+```json
+{
+  "accessToken": "string",
+  "expiresIn": 3600
+}
+```
+
+| Status Code | Response Body         | Auth Required |
+|-------------|----------------------|--------------|
+| 200         | See above            | No           |
+
+---
+
+## Calculator Service
+
+### POST /api/calculate
+
+**Headers:**  
+`Authorization: Bearer <accessToken>`
+
+| Field      | Type     | Required |
+|------------|----------|----------|
+| operation  | string ('add' or 'subtract') | Yes |
+| operand1   | number   | Yes      |
+| operand2   | number   | Yes      |
+
+**Request Body Schema:**  
+```json
+{
+  "operation": "add" | "subtract",
+  "operand1": 0,
+  "operand2": 0
+}
+```
+
+**Response Schema:**  
+```json
+{
+  "result": 0
+}
+```
+
+| Status Code | Response Body         | Auth Required |
+|-------------|----------------------|--------------|
+| 200         | CalculationResponse  | Yes          |
+
+---
+
+### GET /api/calculations
+
+**Headers:**  
+`Authorization: Bearer <accessToken>`
+
+**Request Body:**  
+_None_
+
+**Response Schema:**  
+```json
+[
+  {
+    "id": "string",
+    "userId": "string",
+    "operation": "add" | "subtract",
+    "operand1": 0,
+    "operand2": 0,
+    "result": 0,
+    "createdAt": "string"
+  }
+]
+```
+
+| Status Code | Response Body           | Auth Required |
+|-------------|------------------------|--------------|
+| 200         | CalculationRecord[]     | Yes          |
